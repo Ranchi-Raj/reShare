@@ -1,0 +1,87 @@
+﻿.peer {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1040px);
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  margin-inline: auto;
+  padding: var(--space-6);
+  gap: var(--space-4);
+}
+.peer .glass-header, .panel { min-width: 0; }
+.panel { padding: var(--space-6); gap: var(--space-4); }
+.peer-workspace {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+.peer-workspace:not(:has(#transfer-panel:not([hidden]))) {
+  width: min(100%, 528px);
+  align-self: center;
+}
+#status-card > .icon-tile { width: 48px; height: 48px; }
+#status-card > .icon-tile .icon, .drop-zone .icon { width: 24px; height: 24px; }
+#status-card { background-image: radial-gradient(ellipse at top left, color-mix(in srgb, var(--ambient) 15%, transparent), transparent 80%); }
+#status-card form { gap: var(--space-2); }
+#status-card label { font-weight: 600; }
+#status-card .primary { margin-block-start: var(--space-2); }
+.pair-verification {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-soft);
+  gap: var(--space-2);
+}
+.drop-zone {
+  justify-items: center;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  border: 1px dashed var(--focus);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-soft);
+  transition: border-color var(--card-time) var(--ease), background-color var(--card-time) var(--ease);
+}
+.drop-zone .icon-tile { width: 48px; height: 48px; }
+.drop-zone.drag-over {
+  border-color: var(--action);
+  background-color: var(--selected);
+}
+.drop-zone .hero { min-width: 104px; }
+.download-location { padding-inline: var(--space-4); }
+.download-location summary {
+  min-height: 52px;
+  align-content: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+.download-location summary::marker { color: var(--action); }
+.download-settings { padding-bottom: var(--space-4); }
+.download-settings label { font-weight: 600; }
+.download-settings select { width: 100%; }
+.drop-instructions { max-width: 28ch; }
+@media (min-width: 840px) {
+  .peer-workspace:has(#transfer-panel:not([hidden])) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "send transfers" "location transfers";
+    grid-template-rows: max-content 1fr;
+  }
+  .peer-workspace:has(#transfer-panel:not([hidden])) #send-panel { grid-area: send; }
+  .peer-workspace:has(#transfer-panel:not([hidden])) #transfer-panel { grid-area: transfers; }
+  .peer-workspace:has(#transfer-panel:not([hidden])) .download-location { grid-area: location; }
+}
+@media (max-width: 600px) {
+  .peer {
+    padding: max(var(--space-4), env(safe-area-inset-top))
+      max(var(--space-4), env(safe-area-inset-right))
+      max(var(--space-4), env(safe-area-inset-bottom))
+      max(var(--space-4), env(safe-area-inset-left));
+    gap: var(--space-4);
+  }
+  .panel { padding: var(--space-4); }
+  .peer input, .peer select { font-size: 16px; }
+}
+@media (max-width: 460px) {
+  .peer .glass-header { padding-inline: var(--space-3); gap: var(--space-2); }
+  .peer .glass-header .actions { gap: var(--space-1); }
+  .drop-zone .hero { width: 100%; }
+}

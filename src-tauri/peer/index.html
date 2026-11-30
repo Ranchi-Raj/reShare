@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>reShare</title>
+  <link rel="icon" type="image/png" href="/logo_reShare.png">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/peer.css">
+  <script type="module" src="/peer.js"></script>
+</head>
+<body>
+  <main class="peer">
+    <header class="glass glass-header heading-row">
+      <img class="brand-mark" src="/logo_reShare.png" alt="reShare" width="104" height="76">
+      <div class="actions">
+        <span id="connection-badge" class="badge" data-tone="success" role="status" hidden>Connected</span>
+        <button id="disconnect" class="danger" type="button" hidden>Disconnect</button>
+      </div>
+    </header>
+    <p id="message" class="notice error" role="alert" hidden></p>
+    <div class="peer-workspace">
+      <section id="status-card" class="glass panel stack" aria-labelledby="status-title" aria-busy="true">
+        <span class="icon-tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0m-4 4h.01" /></svg></span>
+        <h1 id="status-title" class="hero-heading" tabindex="-1">Connecting…</h1>
+        <p id="status-text" class="muted" role="status">Checking your connection to the laptop.</p>
+        <div id="pair-code-panel" class="pair-verification stack" hidden>
+          <span class="muted">Pairing code</span>
+          <strong id="pair-code" class="pair-code" role="status"></strong>
+        </div>
+        <form id="pairing" class="stack" hidden>
+          <label for="device-name">Device name</label>
+          <input id="device-name" name="device-name" maxlength="60" placeholder="e.g. My phone" autocomplete="off" required>
+          <p id="pair-download-help" class="meta">Files arrive automatically. If your browser asks to allow multiple downloads from reShare, tap <strong>Allow</strong>.</p>
+          <button class="primary hero" type="submit">Request connection</button>
+        </form>
+      </section>
+      <section id="send-panel" class="glass panel stack" aria-labelledby="send-title" hidden>
+        <h1 id="send-title" class="hero-heading" tabindex="-1">Send to the laptop</h1>
+        <div id="drop-zone" class="drop-zone stack">
+          <span class="icon-tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" /></svg></span>
+          <p class="muted drop-instructions">Drop files here or choose them from your device.</p>
+          <button id="send" class="send hero" type="button">Choose files</button>
+        </div>
+        <input id="files" type="file" multiple hidden>
+      </section>
+      <section id="transfer-panel" class="card panel stack" aria-labelledby="transfer-title" hidden>
+        <div class="section-label"><span class="icon-tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5z" /></svg></span><h2 id="transfer-title">Transfers</h2></div>
+        <div id="download-wait" class="notice heading-row" hidden>
+          <p role="status">The download hasn’t started. If your browser asks, tap <strong>Allow</strong>. If downloads are blocked, allow them in your browser’s site settings.</p>
+          <button id="retry-download" type="button">Retry download</button>
+        </div>
+        <div id="empty" class="empty empty-state stack"><strong>No transfers yet</strong><p>Files sent or received in this session will appear here.</p></div>
+        <ul id="transfer-list" class="transfer-list"></ul>
+      </section>
+      <details class="card download-location">
+        <summary>Save location</summary>
+        <div class="download-settings stack">
+          <p id="browser-folder-help">Incoming files use your browser’s download location. If your browser lets you change it, create and select <span class="mono">/reShare</span> in device storage. If the storage root is restricted, try <span class="mono">Downloads/reShare</span>.</p>
+          <div id="folder-setup" class="stack" hidden>
+            <p class="meta">To set up <strong>reShare</strong>, select the top level of your device storage. If your browser restricts it, select Downloads instead.</p>
+            <div class="actions">
+              <button id="setup-folder" type="button">Set up reShare folder</button>
+              <button id="choose-save-folder" type="button">Choose another folder</button>
+              <button id="use-browser-folder" type="button" hidden>Use browser downloads</button>
+            </div>
+            <p id="folder-status" class="meta" role="status">Using your browser’s download location.</p>
+          </div>
+          <label for="download-mode">Incoming files</label>
+          <select id="download-mode" aria-describedby="download-location-help">
+            <option value="automatic">Download automatically</option>
+            <option value="manual">Download manually</option>
+          </select>
+          <p id="download-location-help" class="meta">If your browser offers an Automatic downloads setting for this site, you can allow it before files arrive. In manual mode, tap Download on each file.</p>
+        </div>
+      </details>
+    </div>
+    <footer class="support-footer">
+      <a class="card support-card" href="https://www.instagram.com/raj_adi3" target="_blank" rel="noreferrer">
+        <span class="icon-tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17.5 6.5h.01" /></svg></span>
+        <span class="support-card-copy"><strong>Contact developer</strong> <span class="meta">@raj_adi3</span></span>
+      </a>
+    </footer>
+  </main>
+  <template id="file-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6h6M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 11h8m-8 4h8" /></svg></template>
+</body>
+</html>

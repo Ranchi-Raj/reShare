@@ -1,0 +1,30 @@
+reShare Privacy Policy
+Last updated November 30, 2026
+
+This policy covers the reShare Windows app and the browser page it serves
+to devices on your local network.
+
+Personal information
+You can use reShare without an account. The developer does not receive or
+store personal information from your use of the app or pairing page.
+reShare operates without analytics or advertising trackers.
+
+Pairing and file transfers
+Files move directly between your Windows computer and the browser device
+you approve, over your local network. reShare does not upload your files
+to a cloud service. The app keeps pairing details and transfer activity,
+such as file names, sizes, and progress, in memory while it runs. The
+browser uses session cookies to complete pairing and keep your device
+connected. You can end the connection with Disconnect on either device.
+
+What stays on your devices
+Received files are saved on the receiving device. The Windows app saves
+your chosen download folder path in its local settings, and the pairing
+page can remember your download preference in your browser. You can
+remove downloaded files from the receiving device and clear the pairing
+page's cookies and preferences through your browser settings.
+
+Contact
+For privacy questions, contact the reShare developer on Instagram at
+https://www.instagram.com/raj_adi3. Instagram's privacy policy applies
+when you use Instagram.
