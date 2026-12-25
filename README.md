@@ -14,5 +14,5 @@ reShare sends files between a Windows laptop and a browser on the same Wi-Fi net
 
 - [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
 
-## Future updated
+## Future updates
 We will be rolling out the desktop app in Microsoft store in due time now
